@@ -4,7 +4,6 @@
 #include <iostream>
 #include <algorithm>
 
-
 std::string waypoints = "roygbv";
 
 int total_distance(std::string instr) {
@@ -18,18 +17,22 @@ int total_distance(std::string instr) {
     }
     return i;
 }
+
 void part_1(std::string instr) {
     std::cout << total_distance(instr) << std::endl;
 }
+
 int index_Of(std::string str, char c) {
     for (int i = 0; i < (int)str.length();i++) {
         if (str.at(i) == c) return i;
     }
     return -1;
 }
+
 bool compL(const char& a, const char& b) {
     return static_cast<int>(index_Of(waypoints, a)) < static_cast<int>(index_Of(waypoints, b));
 }
+
 bool compG(const char& a, const char& b) {
     return static_cast<int>(index_Of(waypoints, a)) > static_cast<int>(index_Of(waypoints, b));
 }

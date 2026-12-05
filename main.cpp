@@ -1,5 +1,5 @@
-#include "days/day_4.h"
+#include "days/day_5.h"
 
 int main() {
-    DAY_4::solve();
+    DAY_5::solve();
 }

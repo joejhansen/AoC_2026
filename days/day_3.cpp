@@ -11,6 +11,7 @@ enum ORIENTATION {
     VERTICAL,
     HORIZONTAL
 };
+
 enum DIRECTION {
     UP,
     RIGHT,
@@ -22,6 +23,7 @@ struct Position {
     int row;
     int col;
 };
+
 struct Delta {
     int right;
     int down;
@@ -41,6 +43,7 @@ std::vector<int> trees_to_delta(Position pos, Delta d, ORIENTATION o, std::vecto
     }
     return res;
 }
+
 int count_squares_from(Position pos, std::vector<std::string>& field) {
     int res = 0;
     Delta dRight{ 1, 0 };
@@ -54,6 +57,7 @@ int count_squares_from(Position pos, std::vector<std::string>& field) {
     }
     return res;
 }
+
 int count_squares_from_v2(Position pos, std::vector<std::string>& field) {
     int res = 0;
     for (int row = pos.row; row < (int)field.size(); row++) {
@@ -70,6 +74,7 @@ int count_squares_from_v2(Position pos, std::vector<std::string>& field) {
     }
     return res;
 }
+
 int part_1(std::string fileName) {
     std::vector<std::string> input = UTILS::get_input(fileName);
     int res = 0;
@@ -83,6 +88,7 @@ int part_1(std::string fileName) {
     }
     return res;
 }
+
 int part_2(std::string fileName) {
     std::vector<std::string> input = UTILS::get_input(fileName);
     int res = 0;
@@ -98,22 +104,6 @@ int part_2(std::string fileName) {
 }
 
 void solve() {
-    // std::cout << part_2("inputs/day_3_ex_1.txt") << std::endl;
-    // std::cout << part_2("inputs/day_3_ex_2.txt") << std::endl;
-    // std::cout << part_2("inputs/day_3_ex_3.txt") << std::endl;
-    // std::cout << part_2("inputs/day_3_ex_4.txt") << std::endl;
-    // std::cout << part_2("inputs/day_3_ex_5.txt") << std::endl;
-    // std::cout << part_2("inputs/day_3_ex_6.txt") << std::endl;
-    // std::cout << part_2("inputs/day_3_ex_7.txt") << std::endl;
-    // std::cout << part_2("inputs/day_3_ex_8.txt") << std::endl;
-    // std::cout << part_2("inputs/day_3_ex_9.txt") << std::endl;
-    // std::cout << part_2("inputs/day_3_ex_10.txt") << std::endl;
-    // std::cout << part_2("inputs/day_3_ex_11.txt") << std::endl;
-    // std::cout << part_2("inputs/day_3_ex_12.txt") << std::endl;
-    // std::cout << part_2("inputs/day_3_ex_13.txt") << std::endl;
-    // std::cout << part_2("inputs/day_3_ex_14.txt") << std::endl;
-    // std::cout << part_2("inputs/day_3_ex_15.txt") << std::endl;
-    // std::cout << part_2("inputs/day_3_ex_16.txt") << std::endl;
-    // std::cout << part_2("inputs/day_3_ex_17.txt") << std::endl;
+
     std::cout << part_2("inputs/day_3.txt") << std::endl;
 }

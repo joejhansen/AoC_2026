@@ -4,13 +4,12 @@
 #include <vector>
 #include <unordered_map>
 #include "day_1.h"
-#include "../utils/utils.h"
+#include "utils/utils.h"
 
 bool comp(std::tuple<int, int> a, std::tuple<int, int> b) {
     return std::get<1>(a) < std::get<1>(b);
 }
-void part_1() {
-    std::vector<std::string> input = UTILS::get_input("inputs/day_1.txt");
+int part_1(std::vector<std::string> input) {
     std::unordered_map<int, int> occMap;
     std::vector<std::tuple<int, int>> finalVec;
     for (auto v : input) {
@@ -25,9 +24,8 @@ void part_1() {
         finalVec.push_back(std::tuple(v.first, v.second));
     }
     std::sort(finalVec.begin(), finalVec.end(), comp);
-    int res = std::get<0>(finalVec[0]) * std::get<0>(finalVec[1]) * std::get<0>(finalVec[2]);
-    std::cout << res << std::endl;
+    return std::get<0>(finalVec[0]) * std::get<0>(finalVec[1]) * std::get<0>(finalVec[2]);
 }
 void solve() {
-    part_1();
+    std::cout << part_1(UTILS::get_input("inputs/day_1.txt")) << std::endl;
 }

@@ -21,7 +21,7 @@ int get_min_instr_length(std::string code) {
                     break;
                 }
             }
-            if (bad_length) { break; }
+            if (bad_length)  break; 
         }
         if (!bad_length) return chain_length;
     }
@@ -35,6 +35,7 @@ int part_1(std::vector<std::string> codes) {
     }
     return res;
 }
+
 int part_2(std::vector<std::string> split_code) {
     std::string combined = std::accumulate(split_code.begin(), split_code.end(), std::string(""));
     return get_min_instr_length(combined);
